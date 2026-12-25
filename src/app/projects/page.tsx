@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Code2, Clock, MousePointer2, Sparkles, ArrowRight } from 'lucide-react';
+import { Code2, Clock, MousePointer2, Sparkles, ArrowRight, Plane } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
@@ -37,6 +37,16 @@ export default function ProjectsPage() {
       color: 'green',
       tech: ['JavaScript', 'HTML', 'CSS', 'Date API'],
       features: ['Atualização em tempo real', 'Background dinâmico', 'Saudação por período', 'Design responsivo']
+    },
+    {
+      id: 4,
+      title: 'ViagemLux',
+      slug: 'viagemlux',
+      description: 'Site completo de agência de viagens de luxo com design sofisticado, sistema de filtros, busca em tempo real e catálogo de pacotes premium.',
+      icon: Plane,
+      color: 'gold',
+      tech: ['JavaScript', 'HTML', 'CSS', 'Design System'],
+      features: ['Navegação SPA', 'Sistema de filtros', 'Design luxuoso', 'Totalmente responsivo']
     }
   ];
 
@@ -64,11 +74,12 @@ export default function ProjectsPage() {
         .project-card:nth-child(1) { animation-delay: 0.1s; }
         .project-card:nth-child(2) { animation-delay: 0.2s; }
         .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
       `}} />
 
       <Navbar />
       
-      <div className="min-h-screen bg-linear-to-b from-black via-slate-950 to-black pt-16">
+      <div className="min-h-screen bg-black pt-16">
         
         {/* Hero Section */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
@@ -91,13 +102,14 @@ export default function ProjectsPage() {
 
         {/* Projects Grid */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             
             {projects.map((project) => {
               const Icon = project.icon;
               const isCyan = project.color === 'cyan';
               const isPurple = project.color === 'purple';
               const isGreen = project.color === 'green';
+              const isGold = project.color === 'gold';
               
               return (
                 <Link
@@ -111,6 +123,7 @@ export default function ProjectsPage() {
                     ${isCyan ? 'from-cyan-500/20 to-cyan-600/10 border-cyan-400/50 hover:border-cyan-400 hover:shadow-cyan-500/20' : ''}
                     ${isPurple ? 'from-purple-500/20 to-purple-600/10 border-purple-400/50 hover:border-purple-400 hover:shadow-purple-500/20' : ''}
                     ${isGreen ? 'from-green-500/20 to-green-600/10 border-green-400/50 hover:border-green-400 hover:shadow-green-500/20' : ''}
+                    ${isGold ? 'from-yellow-500/20 to-amber-600/10 border-yellow-400/50 hover:border-yellow-400 hover:shadow-yellow-500/20' : ''}
                   `}>
                     
                     {/* Icon */}
@@ -120,12 +133,14 @@ export default function ProjectsPage() {
                       ${isCyan ? 'bg-cyan-500/10' : ''}
                       ${isPurple ? 'bg-purple-500/10' : ''}
                       ${isGreen ? 'bg-green-500/10' : ''}
+                      ${isGold ? 'bg-yellow-500/10' : ''}
                     `}>
                       <Icon 
                         className={`
                           ${isCyan ? 'text-cyan-400' : ''}
                           ${isPurple ? 'text-purple-400' : ''}
                           ${isGreen ? 'text-green-400' : ''}
+                          ${isGold ? 'text-yellow-400' : ''}
                         `} 
                         size={32} 
                       />
@@ -151,6 +166,7 @@ export default function ProjectsPage() {
                             ${isCyan ? 'bg-cyan-500/10 text-cyan-400' : ''}
                             ${isPurple ? 'bg-purple-500/10 text-purple-400' : ''}
                             ${isGreen ? 'bg-green-500/10 text-green-400' : ''}
+                            ${isGold ? 'bg-yellow-500/10 text-yellow-400' : ''}
                           `}
                           style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                         >
@@ -167,6 +183,7 @@ export default function ProjectsPage() {
                             ${isCyan ? 'text-cyan-400' : ''}
                             ${isPurple ? 'text-purple-400' : ''}
                             ${isGreen ? 'text-green-400' : ''}
+                            ${isGold ? 'text-yellow-400' : ''}
                           `}>✓</span>
                           <span>{feature}</span>
                         </div>
@@ -180,6 +197,7 @@ export default function ProjectsPage() {
                       ${isCyan ? 'text-cyan-400' : ''}
                       ${isPurple ? 'text-purple-400' : ''}
                       ${isGreen ? 'text-green-400' : ''}
+                      ${isGold ? 'text-yellow-400' : ''}
                     `} style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
                       <span>Experimentar agora</span>
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
